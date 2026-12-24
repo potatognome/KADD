@@ -1,0 +1,5 @@
+field: metadata
+type: object
+description: >-
+  Metadata information for the artifact.
+nullable: false

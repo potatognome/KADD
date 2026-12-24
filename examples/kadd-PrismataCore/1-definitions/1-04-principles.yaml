@@ -1,0 +1,315 @@
+id: KAD-PRISMATA-1-04-PRINCIPLES
+udi: prismata.kad.definitions.principles
+kind: knowledge architecture document
+version: 1.0.7
+tenant: null
+
+source:
+  author: Principal
+  created: 2026-11-01
+  last-updated: 2026-11-23
+  path: canonical/kadd/1-definitions/1-04-principles.yaml
+
+metadata:
+  name: Prismata Principles
+  description: Foundational principles that guide design, architecture, governance, and evolution within the Prismata ecosystem.
+  tags:
+    - prismata
+    - principles
+    - governance
+    - architecture
+    - metadata
+
+relations:
+  domain:
+    - Foundational Principles
+    - Knowledge Architecture
+    - Cybernetic Systems
+
+  scope:
+    - Decision Guidance
+    - Design Philosophy
+    - Architectural Thinking
+
+  exclusions:
+    - Laws
+    - Architecture
+    - Requirements
+    - Implementation Details
+    - Technology Selection
+
+  priority: critical
+
+  conflict-resolution: >
+    Principles guide decisions when multiple valid
+    approaches exist.
+
+  imports:
+    - prismata.kad.definitions.documentation-discipline
+    - prismata.kad.definitions.vision
+    - prismata.kad.definitions.project-profile
+    - prismata.kad.definitions.concepts
+    - prismata.kad.reference.glossary
+    - prismata.kad.reference.references
+    - prismata.kad.reference.appendices
+
+validation:
+  agent-review:
+    review-status: completed
+    validation-status: valid
+    review-score: 89
+    viability: strong
+    last-review-date: 2026-11-29
+    next-review-date: 2027-02-19
+    review-report: .github/.agent-reports/kadd/reviews/2026-11-29/kadd-foundation-analysis_2026-11-29_193900.md
+    readme: .github/.agent-reports/kadd/reviews/2026-11-29/README_2026-11-29.md
+    errors: []
+
+notes:
+  - Principles are guidance rather than enforcement mechanisms.
+  - Laws define permitted behavior; principles influence decisions.
+  - Principles should evolve rarely and only with significant justification.
+  - Principles provide direction when architecture, requirements, or implementation approaches are not yet defined.
+  - Principle updates remain stewardship guidance and should not become operational policy without separate governance adoption.
+  - Principles are decision heuristics rather than mandatory rules.
+  - When principles conflict, laws and explicit governance constraints take precedence.
+  - When no law applies, prefer the principle that preserves identity, safety, clarity, interoperability, and long-term knowledge integrity.
+  - 2026-11-23 - Addition of validation section to main CMF fields and populated with agent review report metadata.
+
+content:
+  status: active
+
+  purpose: >
+    Principles define the enduring rules of thought that guide
+    decisions throughout the Prismata ecosystem. Unlike laws,
+    principles are not enforced. They exist to influence design,
+    architecture, governance, and evolution.
+
+  governance:
+    owner: prismata-architecture-team
+    review-frequency: quarterly
+    review-principle: principles remain decision guidance and should not be treated as enforced policy
+
+  decision-logic: >
+    Principles are preferred decision heuristics for trade-offs,
+    architecture review, and design judgment. They do not
+    establish mandatory behavior unless separately adopted as
+    operational law through governance. When principles conflict,
+    laws and explicit governance constraints take precedence.
+    When no governing law applies, prefer the principle that
+    preserves identity, safety, clarity, interoperability, and
+    long-term knowledge integrity.
+
+  principle-groups:
+    core:
+
+      identity-before-interaction:
+        udi: prismata.core.principles.identity-before-interaction
+        statement: Identity should be explicit wherever an asset is governed, referenced, or reused.
+        declaration: >
+          I know what I am and how I am referred to, and I make
+          that identity explicit when it matters to governance or reuse.
+        answers: >
+          How do I identify and refer to myself and others?
+        rationale: >
+          Assets cannot be governed, discovered, related,
+          validated, or reused unless they possess a
+          unique identity.
+
+      capability-before-composition:
+        udi: prismata.core.principles.capability-before-composition
+        statement: Prefer clear capability understanding before composition.
+        declaration: >
+          I know what I can do, what I require, and what I
+          produce before I attempt to cooperate with others, so
+          that composition remains intentional and explainable.
+        answers: >
+          What can I do and what do I need?
+        rationale: >
+          Effective composition depends upon a clear
+          understanding of capabilities, inputs,
+          outputs, and responsibilities.
+
+      interoperability-before-isolation:
+        udi: prismata.core.principles.interoperability-before-isolation
+        statement: Prefer cooperation and interoperable exchange over isolation.
+        declaration: >
+          I know what I can do for others and what I need
+          in order to do it, and I prefer interfaces that
+          enable shared value.
+        answers: >
+          Who can help me? Who can I help?
+        rationale: >
+          Systems should be capable of describing themselves
+          and working with other systems through shared
+          standards and discoverable interfaces.
+
+    structural:
+
+      laws-before-automation:
+        udi: prismata.structural.principles.laws-before-automation
+        statement: Prefer law and governance clarity before automation.
+        declaration: >
+          I know how to interpret and apply the laws before
+          I automate behavior, and I do not delegate
+          uncertain behavior to automation.
+        answers: >
+          Is this safe? How do I do this safely?
+        rationale: >
+          Behavior should be governed by defined expectations
+          before being delegated to software, agents, or
+          autonomous systems.
+
+      structure-before-behavior:
+        udi: prismata.structural.principles.structure-before-behavior
+        statement: Prefer clear structure before behavior and automation.
+        declaration: >
+          I know what I am expected to do, including how,
+          when, and under what conditions I am expected
+          to do it, so that behavior remains interpretable
+          and governable.
+        answers: >
+          What steps do I need to follow, in what order,
+          and using which resources?
+        rationale: >
+          A well-defined structure creates consistency and
+          enables reliable validation, interoperability,
+          and evolution.
+
+      metadata-before-implementation:
+        udi: prismata.structural.principles.metadata-before-implementation
+        statement: Metadata before implementation.
+        declaration: >
+          I keep things neatly and consistently organized
+          and individually labelled so I know where to find
+          everything I need at any time.
+        answers: >
+          Where do I find the tool I need?
+        rationale: >
+          Metadata should describe systems clearly enough
+          that implementations can remain small,
+          replaceable, and adaptable.
+
+      complexity-in-metadata:
+        udi: prismata.structural.principles.complexity-in-metadata
+        statement: Complexity belongs in metadata rather than executable code.
+        declaration: >
+          I prefer complexity that can be inspected,
+          understood, validated, modified, governed,
+          and preserved.
+        answers: >
+          Where should complexity live?
+        rationale: >
+          Metadata is easier to inspect, validate,
+          preserve, govern, and evolve than embedded
+          implementation logic.
+
+      adaptability-through-composition:
+        udi: prismata.structural.principles.adaptability-through-composition
+        statement: Systems should evolve through metadata and composition rather than replacement.
+        declaration: >
+          I prefer adaptation through reuse, extension,
+          composition, and reconfiguration.
+        answers: >
+          How do I evolve without starting over?
+        rationale: >
+          Long-lived systems should evolve through
+          composition, metadata, and capability reuse
+          before creating entirely new implementations.
+
+    knowledge:
+
+      human-understanding-first:
+        udi: prismata.knowledge.principles.human-understanding-first
+        statement: Human understanding remains central.
+        declaration: >
+          I know how to communicate in a way that human
+          beings can understand, and they are often my
+          primary audience.
+        answers: >
+          How do I explain or describe this to humans?
+        rationale: >
+          Systems should help people comprehend, manage,
+          govern, and reason about complexity rather than
+          obscure it.
+
+      knowledge-before-code:
+        udi: prismata.knowledge.principles.knowledge-before-code
+        statement: Knowledge before code.
+        declaration: >
+          I know the value of proper planning and the
+          importance of understanding the problem before
+          writing code.
+        answers: >
+          What will I need this for?
+        rationale: >
+          Knowledge has a longer lifespan than implementation
+          and should be preserved independently from
+          technology choices.
+
+      preservation-before-replacement:
+        udi: prismata.knowledge.principles.preservation-before-replacement
+        statement: Experience must be preserved.
+        declaration: >
+          I know the value of historical knowledge and
+          lessons learned.
+        answers: >
+          What can I learn from the past?
+        rationale: >
+          Historical knowledge and lessons learned are
+          valuable assets and should not be discarded
+          simply because newer solutions exist.
+
+    service:
+
+      accessibility-before-complexity:
+        udi: prismata.service.principles.accessibility-before-complexity
+        statement: Prefer accessibility and comprehensibility over unnecessary sophistication.
+        declaration: >
+          I know that technology should be usable and
+          understandable by a wide range of people, and
+          I avoid unnecessary complexity when clarity suffices.
+        answers: >
+          Who can use this?
+        rationale: >
+          Technology should remain approachable,
+          affordable, and deployable across a diverse
+          range of environments.
+
+      reuse-before-duplication:
+        udi: prismata.service.principles.reuse-before-duplication
+        statement: Prefer reuse and composition before creating redundant patterns or assets.
+        declaration: >
+          I know how to use my tools effectively and
+          leverage what already exists before creating
+          something new, especially when existing assets
+          already satisfy the need.
+        answers: >
+          How can I reuse what I already have?
+        rationale: >
+          Existing capabilities, structures, knowledge,
+          and assets should be preferred over creating
+          new versions of the same concept.
+
+  cybernetic-core:
+
+    declaration:
+      - The ecosystem should make identity explicit.
+      - The ecosystem should make capability explicit.
+      - The ecosystem should prefer cooperation where appropriate.
+
+    significance: >
+      These principles represent the foundational
+      cybernetic design posture of the Prismata ecosystem
+      and form the basis for identity, capability
+      discovery, interoperability, composition,
+      governance, and knowledge organization. They describe a
+      preferred system model rather than a guarantee that every
+      object or interaction will fully realize that ideal.
+
+  closing-statement: >
+    Prismata succeeds when identity, structure,
+    knowledge, capability, validation, interoperability,
+    and understanding become easier to discover,
+    easier to manage, easier to reuse, easier to govern,
+    and easier to preserve over time. 

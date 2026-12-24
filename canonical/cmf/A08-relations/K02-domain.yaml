@@ -1,0 +1,5 @@
+field: domain
+type: string
+description: >-
+  Domain information for the artifact.
+nullable: true

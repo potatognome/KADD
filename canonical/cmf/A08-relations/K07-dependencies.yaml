@@ -1,0 +1,5 @@
+field: dependencies
+type: array
+description: >-
+  Dependencies information for the artifact.
+nullable: true

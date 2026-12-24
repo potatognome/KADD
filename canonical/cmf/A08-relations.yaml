@@ -1,0 +1,5 @@
+field: relations
+type: object
+description: >-
+  Relations information for the artifact.
+nullable: false

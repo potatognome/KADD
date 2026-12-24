@@ -1,0 +1,5 @@
+field: source
+type: object
+description: >-
+  Source information for the artifact.
+nullable: false

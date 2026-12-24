@@ -1,0 +1,13 @@
+﻿field: life-cycle-status
+type: string
+description: >-
+  Current life-cycle status for the artifact.
+valid-values:
+  - draft
+  - planned
+  - active
+  - inactive
+  - superseded
+  - deprecated
+  - retired
+

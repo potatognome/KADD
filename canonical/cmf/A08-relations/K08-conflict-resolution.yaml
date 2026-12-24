@@ -1,0 +1,5 @@
+field: conflict-resolution
+type: object
+description: >-
+  Conflict resolution information for the artifact.
+required: false

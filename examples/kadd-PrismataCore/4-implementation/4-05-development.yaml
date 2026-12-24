@@ -1,0 +1,835 @@
+id: KAD-PRISMATA-4-05-DEVELOPMENT
+udi: prismata.kad.implementation.development
+kind: knowledge architecture document
+version: 1.0.9
+tenant: null
+
+source:
+  author: Principal
+  created: 2026-11-08
+  last-updated: 2026-11-27
+  path: canonical/kadd/4-implementation/4-05-development.yaml
+
+metadata:
+  name: Development
+  
+  description: >
+    Defines the development lifecycle, capability onboarding,
+    ingestion processes, bootstrap processes, compliance
+    expectations, registration workflows, and development
+    practices used throughout the Prismata ecosystem.
+    
+  tags:
+    - prismata
+    - development
+    - capabilities
+    - ingestion
+    - bootstrap
+    - genesis
+    - manifests
+    - compliance
+
+relations:
+  domain:
+    - Development Lifecycle
+    - Capability Lifecycle
+    - Ingestion
+    - Bootstrap
+    - Genesis
+
+  scope:
+    - Native Development
+    - External Code Ingestion
+    - Capability Registration
+    - Compliance
+    - Bootstrap and Recovery
+
+  exclusions:
+    - Business Logic
+    - Runtime Configuration
+    - Interface Rendering Details
+    - Storage Implementations
+    - Security Implementations
+
+  priority: critical
+
+  conflict-resolution: >
+    Development activities shall prioritize compliance,
+    discoverability, interoperability, preservation,
+    and architectural consistency over implementation
+    convenience.
+
+  imports:
+    - prismata.kad.reference.glossary
+    - prismata.kad.reference.references
+    - prismata.kad.reference.appendices
+    - prismata.kad.definitions.documentation-discipline
+    - prismata.kad.definitions.vision
+    - prismata.kad.definitions.project-profile
+    - prismata.kad.definitions.concepts
+    - prismata.kad.definitions.principles
+    - prismata.kad.definitions.doctrines
+    - prismata.kad.definitions.foundational-narratives
+    - prismata.kad.architecture.systems
+    - prismata.kad.architecture.subsystems
+    - prismata.kad.architecture.relationships
+    - prismata.kad.architecture.decisions
+    - prismata.kad.planning.requirements
+    - prismata.kad.planning.risks
+    - prismata.kad.planning.roadmap
+    - prismata.kad.implementation.interfaces
+    - prismata.kad.implementation.data-model
+    - prismata.kad.implementation.storage
+    - prismata.kad.implementation.configuration
+
+validation:
+  agent-review:
+    review-status: completed
+    validation-status: valid
+    review-score: 77
+    viability: strong
+    last-review-date: 2026-11-29
+    next-review-date: 2026-12-03
+    review-report: .github/.agent-reports/kadd/reviews/2026-11-29/kadd-execution-analysis_2026-11-29_194000.md
+    readme: .github/.agent-reports/kadd/reviews/2026-11-29/README_2026-11-29.md
+    errors: []
+
+notes:
+  - Version 1.0.0 represented the initial implementation draft and established the foundational development framework.
+  - A dedicated Layer 4 implementation KAD review pass was completed on 2026-11-11.
+  - A cross-layer KAD review pass was completed on 2026-11-11.
+  - Bootstrap, Genesis, ingestion, registration, compliance, capability classification, capability composition, and capability lifecycle definitions have been refined through architecture review.
+  - Manifests have been established as the primary registration and discovery unit.
+  - Candidate capabilities have been established as a first-class lifecycle stage.
+  - Capability classifications and compliance profiles have been separated into distinct architectural concerns.
+  - Describe has been established as a foundational architectural primitive.
+  - Capability Access Matrix (CAM) has been established as the canonical capability authorization model.
+  - Native Prismata development and external code ingestion remain intentionally distinct onboarding paths.
+  - Genesis is expected to occur primarily during initialization, recovery, tenant creation, and version-transition scenarios.
+  - Future revisions should focus primarily on operational refinement, ecosystem validation, and cross-KAD alignment.
+  - Development guidance remains subordinate to architecture, governance, and canonical standards and should be revised only through explicit stewardship review.
+  - 2026-11-23 - Addition of validation section to main CMF fields and populated with agent review report metadata.
+
+content:
+  status: active
+
+  purpose: >
+    Establish a preliminary framework describing how
+    functionality enters, evolves, becomes discoverable,
+    becomes compliant, initializes, and participates
+    within the Prismata ecosystem.
+
+  governance:
+    owner: prismata-architecture-team
+    review-frequency: bi-weekly
+    review-principle: development workflows stay aligned to compliance, manifest discipline, and ecosystem discoverability
+ 
+  purpose: >
+    Establish a preliminary framework describing how
+    functionality enters, evolves, becomes discoverable,
+    becomes compliant, initializes, and participates
+    within the Prismata ecosystem.
+
+  development-principles:
+    - Discoverability before execution.
+    - Manifestation before orchestration.
+    - Reuse before duplication.
+    - Metadata before implementation whenever practical.
+    - Compliance before registration.
+    - Preservation before replacement.
+    - Existing compatible objects should be reused before generating new objects.
+
+  development-units:
+    PrismataCore:
+      primary-unit: schema
+
+    PrismataSDK:
+      primary-units:
+        - capability
+        - manifest
+        - implementation
+        - interface-object-definition
+
+    PrismataCorp:
+      primary-units:
+        - tenant-artifact
+        - tenant-interface-object
+        - tenant-configuration
+
+  compliance-model:
+    compliance-profile:
+      dimensions:
+        - addressable
+        - manifested
+        - discoverable
+        - registered
+        - invokable
+        - composable
+        - validated
+        - tested
+        - native
+
+      governing-rules:
+        - Compliance shall be evaluated independently across dimensions.
+        - Partial compliance shall be supported.
+        - Compliance reporting shall identify missing dimensions.
+
+    compliance-characteristics:
+      - addressable
+      - describable
+      - discoverable
+      - invokable
+      - composable
+
+    governing-rules:
+      - Compliance shall be declared through the manifest.
+      - Unmanifested code is not considered Prismata compliant.
+      - Code without a cUDI is considered unaddressable.
+      - Unaddressable code remains invisible to ecosystem discovery.
+
+  lifecycle-status:
+    discovered:
+      description: >
+        Identified but not yet manifested.
+
+    candidate:
+      description: >
+        Manifested and addressable but awaiting approval.
+
+    approved:
+      description: >
+        Accepted for registration.
+
+    registered:
+      description: >
+        Available for discovery and use.
+
+    deprecated:
+      description: >
+        Supported but no longer recommended.
+
+    retired:
+      description: >
+        Preserved but removed from active use.
+
+  registration-model:
+    registration-unit:
+      type: manifest
+
+    governing-rules:
+      - Manifests are the primary registration unit.
+      - Capabilities are discovered through manifests.
+      - Registration should occur at manifest scope.
+      - A manifest may contain one or more capabilities.
+      - Capability discovery shall not require separate registration records.
+
+  manifest-scope:
+    definition: >
+      A manifest represents a bounded collection
+      of related capabilities and supporting
+      metadata.
+
+    governing-rules:
+      - A manifest may contain one or more capabilities.
+      - A capability shall belong to one manifest.
+      - Capabilities within a manifest should share a common purpose.
+      - Manifests are the primary discovery, registration, and governance unit.
+
+  manifest-lifecycle:
+    sequence:
+      - created
+      - candidate
+      - approved
+      - registered
+      - deprecated
+      - retired
+      - archived
+
+    governing-rules:
+      - Manifests are the primary registration unit.
+      - Manifest status governs contained capability status.
+      - Candidate manifests may expose candidate capabilities.
+    
+  discovery-model:
+    governing-rules:
+      - Manifests are the primary discovery unit.
+      - Capabilities are discovered through manifests.
+      - Registry scans should target manifests.
+      - Registration should occur at manifest scope.
+      - Discovery metadata should be maintained within manifests.
+
+  menu-invocation-model:
+    governing-rules:
+      - Menu items should target UDIs.
+      - Menu items may target capabilities.
+      - Menu items may target artifacts.
+      - Menu items may target interface objects.
+      - Manifests should be resolved through capability discovery processes.
+      - Menu items should not require direct manifest references.
+
+  foundational-architectural-primitives:
+    describe:
+      description: >
+        The universal inspection operation used to
+        identify, classify, summarize, and explain
+        an addressable entity.
+
+      characteristics:
+        - universally-applicable
+        - low-risk
+        - non-destructive
+        - handler-accessible
+        - security-fallback
+
+      governing-rules:
+        - Describe should be available for every addressable entity.
+        - Describe should execute before higher-risk actions when practical.
+        - Describe may be used as a fallback when another capability is unavailable.
+        - Describe should remain available even when preview, edit, or execution is denied.
+
+  capability-access-matrix:
+
+    acronym: CAM
+
+    purpose: >
+      Determine whether a capability may execute
+      within a specific context.
+
+    governing-rules:
+      - Capability handlers shall evaluate CAM before execution.
+      - Capability validation may include CAM verification.
+      - CAM evaluation may permit, deny, or conditionally allow execution.
+      - Visibility does not imply authorization.
+      - Enablement does not imply authorization.
+
+    outcomes:
+      - permitted
+      - denied
+      - conditional
+
+  capability-model:
+    required-components:
+      - cUDI
+      - manifest
+      - implementation
+
+    optional-components:
+      - inputs
+      - outputs
+      - validation-rules
+      - security-rules
+      - renderer-hints
+      - interface-hints
+
+    governing-rules:
+      - Every capability shall possess a cUDI.
+      - Every capability shall be described by a manifest.
+      - A capability may exist without inputs.
+      - A capability may exist without outputs.
+      - Capabilities become discoverable through manifests.
+      - A menu item is optional for capability operation.
+
+  capability-structure:
+    atomic:
+      description: >
+        A capability that performs a single unit of work.
+
+    composite:
+      description: >
+        A capability composed of one or more
+        capabilities executed in a defined sequence.
+
+    recursive:
+      description: >
+        A capability capable of invoking itself
+        directly or indirectly.
+
+    governing-rules:
+      - Every capability should declare a structure type.
+      - Composite capabilities may orchestrate atomic capabilities.
+      - Genesis is a composite capability.
+
+  capability-classification:
+    purpose: >
+      Classify capabilities according to their
+      operational role within the ecosystem.
+
+    classes:
+
+      core:
+        description: >
+          Fundamental ecosystem interaction capabilities
+          commonly available through core Prismata services.
+          Core capabilities may be inherited by addressable
+          entities and may also be exposed as standalone
+          manifested capabilities.
+
+        examples:
+          - select
+          - deselect
+          - preview
+
+      tooling:
+        description: >
+          Capabilities responsible for authoring,
+          initialization, ingestion, governance,
+          maintenance, registration, and ecosystem
+          administration.
+
+        examples:
+          - genesis
+          - ingestion
+          - registry-scan
+          - manifest-generation
+
+      operational:
+        description: >
+          Capabilities that perform domain, workflow,
+          transformation, validation, comparison,
+          or execution-oriented work.
+
+        examples:
+          - validate
+          - compare
+          - export
+
+      interface:
+        description: >
+          Capabilities responsible for rendering,
+          presentation, interface composition,
+          and user interaction.
+
+        examples:
+          - render-framework
+          - render-pane
+          - inject-content
+
+      diagnostic:
+        description: >
+          Capabilities responsible for inspection,
+          analysis, testing, verification,
+          monitoring, and ecosystem diagnostics.
+
+        examples:
+          - health-check
+          - compliance-check
+          - hello-udi
+
+      security:
+        description: >
+          Capabilities responsible for authorization,
+          authentication, security validation,
+          capability access evaluation, and
+          protected resource access.
+
+        examples:
+          - authorize
+          - vault-access
+          - credential-resolution
+          - evaluate-cam
+
+    governing-rules:
+      - Capabilities may possess multiple classifications.
+      - Capability classifications are independent of compliance status.
+      - Capability classifications describe purpose rather than implementation.
+      - Core capabilities may be inherited or explicitly manifested.
+      - Core capabilities may be exposed through default interface actions.
+      - Standalone manifestations of core capabilities shall be treated as ordinary manifested capabilities.
+
+  capability-composition:
+
+    purpose: >
+      Enable capabilities to orchestrate other
+      capabilities to produce higher-level behavior.
+
+    governing-rules:
+      - Composite capabilities may invoke atomic capabilities.
+      - Composite capabilities may invoke other composite capabilities.
+      - Capability composition should favor reuse over duplication.
+      - Composed capabilities remain independently addressable.
+      
+  candidate-capabilities:
+    purpose: >
+      Provide an intermediate lifecycle stage between
+      discovery and registration.
+
+    governing-rules:
+      - Candidate capabilities shall receive cUDIs.
+      - Candidate capabilities shall possess manifests.
+      - Candidate capabilities may be discoverable.
+      - Candidate capabilities are not automatically approved.
+      - Candidate status shall be recorded in manifest metadata.
+
+    lifecycle:
+      - discovered
+      - candidate
+      - approved
+      - registered
+
+  capability-origin:
+
+    native:
+      description: >
+        A capability developed specifically for
+        the Prismata ecosystem.
+
+    ingested:
+      description: >
+        A capability derived through ingestion
+        of an existing external implementation.
+
+    governing-rules:
+      - Origin shall not determine capability value.
+      - Origin may contribute to compliance reporting.
+      - Native and ingested capabilities shall participate equally in discovery.
+
+  handler-execution-sequence:
+
+    sequence:
+      - resolve-target
+      - describe
+      - resolve-capability
+      - evaluate-cam
+      - execute
+      - render-result
+
+    governing-rules:
+      - Handlers should resolve target identity before execution.
+      - CAM evaluation should occur before capability execution.
+      - Describe may act as a fallback operation.
+
+  genesis:
+    purpose: >
+      Perform primary ecosystem initialization,
+      recovery verification, capability discovery,
+      interface validation, primitive registration,
+      and minimum operational state establishment.
+
+    primary-host:
+      application: Universe
+
+    responsibilities:
+      - validate-core-assets
+      - validate-interface-objects
+      - validate-registries
+      - validate-tenant-assets
+      - discover-ingestable-assets
+      - register-primitives
+      - restore-minimum-operational-state
+      - generate-missing-required-assets
+      - verify-runtime-readiness
+
+    execution-scenarios:
+      - initial-prismata-installation
+      - initial-universe-installation
+      - initial-prismatalabs-installation
+      - tenant-creation
+      - recovery-mode
+      - post-breaking-upgrade
+
+    governing-rules:
+      - Genesis should reuse existing compatible assets whenever possible.
+      - Genesis may generate missing required assets.
+      - Genesis should establish minimum operational viability.
+      - Genesis may invoke ingestion activities.
+      - Genesis should rarely be required after successful initialization.
+
+  native-development-lifecycle:
+    sequence:
+      - define-capability
+      - assign-cudi
+      - create-manifest
+      - implement-code
+      - validate
+      - register
+      - integrate
+      - test
+
+    objective: >
+      Produce a fully discoverable and compliant
+      capability using Prismata-native workflows.
+
+  ingestion:
+    purpose: >
+      Discover, analyze, describe, and onboard
+      external or previously unmanaged code into
+      the Prismata ecosystem.
+
+    activities:
+      - ast-analysis
+      - capability-discovery
+      - manifest-generation
+      - capability-registration
+      - udi-assignment
+      - discoverability-validation
+
+    outputs:
+      - generated-cudi
+      - generated-manifest
+      - registration-artifacts
+      - capability-metadata
+
+    governing-rules:
+      - Existing code does not need to be written for Prismata.
+      - Ingestion may assign capability identities.
+      - Ingestion may generate manifests.
+      - Ingestion may generate registration artifacts.
+      - Ingestion shall not automatically alter original source code.
+      - Ingestion may expose existing modules for future capability composition.
+
+  candidate-discovery:
+    governing-rules:
+      - Candidate capabilities shall be addressable.
+      - Candidate capabilities may appear in discovery results.
+      - Candidate capabilities should be identified as candidates when displayed.
+      - Candidate capabilities shall not be treated as fully compliant by default.
+
+  minimum-operational-state:
+    examples:
+      - registry-availability
+      - primitive-availability
+      - renderer-availability
+      - interface-object-availability
+      - manifest-discoverability
+      - capability-registration
+
+  satisficing-resolution:
+    definition: >
+      The process of locating existing compatible objects
+      that satisfy declared requirements without attempting
+      optimization.
+
+    examples:
+      - pane-selection
+      - colour-scheme-selection
+      - border-pattern-selection
+      - framework-selection
+
+    governing-rules:
+      - Reuse is preferred over generation.
+      - Compatible objects should be reused when available.
+      - Generation should occur only when suitable objects are unavailable.
+      - Exact object identities should not be required when compatible alternatives exist.
+
+  object-requirement-model:
+    requirement-types:
+      explicit:
+        description: >
+          Requires a specific object by UDI.
+      preferred:
+        description: >
+          Prefers a specific object but may accept alternatives.
+      compatible:
+        description: >
+          Accepts any object satisfying stated requirements.
+
+    example:
+      capability: hello-udi
+      requirements:
+        - minimum-two-unique-panes
+        - minimum-two-unique-colour-schemes
+        - minimum-two-unique-border-patterns
+
+  asset-acquisition-order:
+    sequence:
+      - exact-match
+      - compatible-match
+      - generated-asset
+
+    governing-rules:
+      - Existing assets shall be reused before generation.
+      - Compatible assets shall be preferred over generation.
+      - Asset generation shall occur only when requirements cannot otherwise be satisfied.
+
+  interface-resolution:
+    ownership:
+      source: manifest
+
+    governing-rules:
+      - Manifests may define interface requirements.
+      - Manifests may declare preferred interface characteristics.
+      - Manifests shall not require ownership of interface objects.
+      - Interface objects should be acquired through resolution processes.
+      - Exact object selection should only occur when explicitly required.
+      - Compatible object acquisition should be preferred.
+      - Generated objects should be treated as a last resort.
+
+    examples:
+      - minimum-pane-count
+      - preferred-layout
+      - preferred-colour-scheme-count
+      - preferred-border-pattern-count
+
+  interface-execution-separation:
+    governing-rules:
+      - Visibility is an interface concern.
+      - Enablement is an interface concern.
+      - Authorization is a CAM concern.
+      - Hidden capabilities may still be executable.
+      - Visible capabilities may still be denied.
+      - Disabled interface elements shall not imply denied authorization.
+
+  hello-udi:
+    purpose: >
+      Reference capability demonstrating identity,
+      discovery, invocation, composition, rendering,
+      compatibility resolution, and object interaction.
+
+    description: >
+      A reference capability that demonstrates how
+      addressable Prismata objects discover, describe,
+      render, and interact with one another.
+
+    how-it-works:
+      - The capability is invoked through its cUDI.
+      - The manifest requirements are resolved.
+      - A compatible UI framework is selected or generated.
+      - Two unique panes are acquired through satisficing resolution.
+      - Each pane identifies itself using its UDI.
+      - The left pane introduces itself to the right pane.
+      - The right pane introduces itself to the left pane.
+      - Each pane describes the objects associated with the opposing pane.
+      - The framework renders both panes side by side.
+      - The user observes addressability, discovery, composition, and rendering in operation.
+
+    classifications:
+      - reference
+      - diagnostic
+      - educational
+
+    recommended-uses:
+      - installation-validation
+      - genesis-validation
+      - capability-demonstration
+      - interface-demonstration
+      - onboarding
+
+    governing-rules:
+      - Hello UDI should remain intentionally simple.
+      - Hello UDI should demonstrate ecosystem behaviour rather than business functionality.
+
+    significance:
+      - identity-demonstration
+      - manifest-demonstration
+      - invocation-demonstration
+      - rendering-demonstration
+      - composition-demonstration
+      - interface-demonstration
+      - satisficing-resolution-demonstration
+
+  version-governance:
+    capability-version-authority:
+      source: manifest
+
+    governing-rules:
+      - Manifest version governs capability version.
+      - Implementation versions may differ from manifest versions.
+      - Capability compatibility shall be evaluated against manifest version.
+
+  validation-reporting:
+
+    governing-rules:
+      - Validation should identify missing compliance dimensions.
+      - Validation should identify failed CAM checks.
+      - Validation should distinguish candidate, compliant, and non-compliant states.
+      - Validation results should support human and agent interpretation.
+
+  bounded-capability-collections:
+
+    governing-rules:
+      - Capabilities within a manifest should share a common purpose.
+      - Manifest boundaries should favor cohesion over convenience.
+      - Unrelated capabilities should not be grouped solely to reduce artifact count.
+      - Extremely small manifests should be consolidated when practical.
+      - Excessively large manifests should be decomposed.
+
+  resolved-topics-archive:
+    capability-governance:
+      - manifest-version-governance
+      - manifest-registration-model
+      - candidate-capability-lifecycle
+      - capability-origin-classification
+
+    discovery-and-registration:
+      - manifests-as-primary-discovery-unit
+      - manifests-as-primary-registration-unit
+      - manifest-centric-capability-discovery
+
+    initialization:
+      - genesis-definition
+      - genesis-composite-capability-model
+      - asset-acquisition-order
+
+    compliance-and-security:
+      - compliance-profile-model
+      - capability-access-matrix
+      - candidate-compliance-handling
+      - describe-as-fallback-operation
+
+    interface-resolution:
+      - interface-requirements-owned-by-manifests
+      - satisficing-resolution-model
+      - menu-invocation-target-model
+
+    capability-architecture:
+      - capability-classification-model
+      - capability-structure-model
+      - bounded-capability-collections
+      - capability-composition-model
+
+    reference-implementations:
+      - hello-udi-reference-capability
+
+    notes:
+      - Previous discussions resolved registration unit selection.
+      - Previous discussions resolved candidate capability handling.
+      - Previous discussions resolved manifest version governance.
+
+  unresolved-topics:
+    capability-governance:
+      - topic: capability-publication-workflow
+        owner: prismata-architecture-team
+        proposal: .github/.agent-reports/kadd/proposals/approved/change-request_execution-quality-closure_2026-11-23.md
+        closure-condition: approved publication workflow merged into this KAD
+      - topic: compliance-profile-refinement
+        owner: prismata-architecture-team
+        proposal: .github/.agent-reports/kadd/proposals/approved/change-request_execution-quality-closure_2026-11-23.md
+        closure-condition: compliance profile dimensions and scoring finalized
+
+    packaging-and-distribution:
+      - module-packaging-model
+
+    operational-processes:
+      - ingestion-output-standards
+      - recovery-workflow-standardization
+
+    cross-kad-alignment:
+      - glossary-updates
+      - interface-kad-alignment
+      - data-model-kad-alignment
+      - storage-kad-alignment
+    
+  review-notice: >
+    This document has completed its initial implementation review and now establishes
+    normative guidance for development, ingestion, registration, capability
+    composition, candidate handling, and initialization workflows.
+
+    Future revisions should focus on refinement, operational validation,
+    cross-KAD alignment, and ecosystem maturation rather than foundational
+    architectural discovery.
+    
+  closing-statement: >
+    Development within Prismata prioritizes discoverability, addressability,
+    composability, preservation, interoperability, validation, and
+    metadata-driven integration.
+
+    Capabilities are organized through manifests, governed through compliance
+    profiles, resolved through discoverable metadata, and secured through Capability
+    Access Matrix (CAM) evaluation.
+
+    New functionality should become capable of participating in the ecosystem through
+    identity, manifests, composition, registration, discovery, and reusable
+    architectural primitives rather than implementation-specific coupling.
+
+    The preferred outcome of development is not merely executable code, but durable,
+    understandable, addressable, and governable knowledge.

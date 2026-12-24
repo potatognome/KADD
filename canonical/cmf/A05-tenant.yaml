@@ -1,0 +1,5 @@
+field: id
+type: string
+description: >-
+  Repository identifier for the tenant.
+nullable: true

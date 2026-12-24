@@ -1,0 +1,5 @@
+﻿field: agent-review
+type: object
+description: >-
+  Agent review state and findings.
+

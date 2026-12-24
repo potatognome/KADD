@@ -1,0 +1,5 @@
+field: scope
+type: array
+description: >-
+  Scope information for the artifact.
+nullable: true

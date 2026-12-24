@@ -1,0 +1,5 @@
+field: kind
+type: string
+description: >-
+  Kind of the artifact.
+nullable: false

@@ -1,0 +1,136 @@
+id: 2-05-kad-structural-composition
+udi: kadd.kad.architecture.kad-structural-composition
+kind: knowledge architecture document
+version: 1.0.0
+tenant: null
+
+source:
+  created-by: Principal
+  created-date: 2026-12-23
+  last-modified-by: Principal
+  last-modified-date: 2026-12-23
+  path: canonical/kadd/2-architecture/2-05-kad-structural-composition.yaml
+
+metadata:
+  name: KAD Structural Composition
+  description: >-
+    Defines deterministic composition of shared CMF structure
+    and layer-specific mandatory KAD content.
+  tags:
+    - kadd
+    - cmf
+    - kad
+    - structural-composition
+    - schema-generation
+
+relations:
+  domain: kadd
+  scope: kad-artifacts
+  exclusions: []
+  imports: []
+  dependencies: []
+  conflict-resolution: {}
+
+validation:
+  agent-review: {}
+  principal-review: {}
+
+notes: []
+
+content:
+
+  objective: >-
+    Establish a minimal, deterministic composition model
+    for KAD artifacts across all KADD documentation layers.
+
+  principles:
+
+    shared-structure:
+      requirement: SHALL
+      description: >-
+        All KAD artifacts SHALL use the eleven-field CMF
+        envelope and applicable universal KADD subfield
+        definitions.
+
+    layer-independence:
+      requirement: SHALL
+      description: >-
+        KAD layer classification SHALL NOT alter universal
+        CMF field or subfield requirements.
+
+    content-specialization:
+      requirement: SHALL
+      description: >-
+        Mandatory content structure SHALL be determined
+        by the applicable KAD definition within
+        canonical/kadd/.
+
+    mandatory-only-generation:
+      requirement: SHALL
+      description: >-
+        Initial KAD generation SHALL populate mandatory
+        fields only. Recommended and optional fields
+        SHALL NOT be automatically generated.
+
+    deterministic-composition:
+      requirement: SHALL
+      description: >-
+        Identical definitions and inputs SHALL produce
+        structurally equivalent KAD artifacts regardless
+        of filesystem enumeration order.
+
+    additive-specialization:
+      requirement: SHALL
+      description: >-
+        Layer-specific content definitions SHALL extend
+        the shared CMF structure without weakening or
+        replacing universal requirements.
+
+    structural-depth:
+      requirement: SHALL
+      description: >-
+        CMF field definitions SHALL remain limited to
+        the structural depth established by the active
+        KADD Field Definition Policy.
+
+  composition:
+
+    shared:
+      source: canonical/cmf/
+      applicability: A
+
+    specialized:
+      source: canonical/kadd/
+      applicability: layer-specific-content
+
+    sequence:
+      - load-universal-cmf-definitions
+      - identify-kad-layer
+      - load-applicable-kad-definition
+      - compose-mandatory-structure
+      - validate-composition
+      - generate-artifact
+
+  conformance:
+
+    requirements:
+      - eleven-root-cmf-fields
+      - mandatory-shared-subfields
+      - applicable-layer-content
+      - deterministic-field-order
+      - no-implicit-optional-fields
+      - no-unapproved-structural-overrides
+
+    nonconformance:
+      - missing-mandatory-field
+      - invalid-field-type
+      - conflicting-definition
+      - invalid-layer-content
+      - unexpected-structural-override
+
+  exclusions:
+    - exhaustive-content-modelling
+    - optional-field-population
+    - automatic-governance-approval
+    - automatic-provenance-reconstruction
+    - autonomous-schema-modification

@@ -1,0 +1,5 @@
+﻿field: created-date
+type: string
+description: >-
+  Original artifact creation date.
+

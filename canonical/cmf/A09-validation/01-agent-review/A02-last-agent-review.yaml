@@ -1,0 +1,6 @@
+﻿field: last-agent-review
+type: string
+description: >-
+  Date of the last completed agent review.
+nullable: true
+

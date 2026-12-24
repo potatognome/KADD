@@ -1,0 +1,5 @@
+﻿field: last-modified-date
+type: string
+description: >-
+  Date of the latest recorded modification.
+

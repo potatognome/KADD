@@ -1,0 +1,429 @@
+id: KAD-PRISMATA-9-03-REFERENCES
+udi: prismata.kad.reference.references
+kind: knowledge architecture document
+version: 1.0.8
+tenant: null
+
+source:
+  author: Principal
+  created: 2026-11-09
+  last-updated: 2026-11-27
+  path: canonical/kadd/9-reference/9-03-references.yaml
+
+metadata:
+  name: References
+
+  description: >
+    Canonical catalog of internal, external, conceptual,
+    methodological, technical, historical, and inspirational
+    references that have influenced, informed, or support
+    the Prismata ecosystem and KADD discipline.
+
+  tags:
+    - prismata
+    - references
+    - bibliography
+    - influences
+    - methodologies
+    - standards
+    - governance
+
+relations:
+  domain:
+    - Reference Material
+    - Knowledge Sources
+    - Supporting Information
+    - Ecosystem Influences
+
+  scope:
+    - Internal References
+    - External References
+    - Industry Standards
+    - Methodologies
+    - Historical Influences
+    - Inspirational Sources
+    - Educational Influences
+
+  exclusions:
+    - Requirements
+    - Architecture Decisions
+    - Implementation Specifications
+    - Roadmap Commitments
+    - Lessons Learned
+
+  priority: medium
+
+  conflict-resolution: >
+    References provide supporting context and provenance.
+    Authoritative definitions remain governed by the Glossary.
+    Authoritative architecture remains governed by Architecture,
+    Decisions, and associated KADs.
+
+  imports:
+    - prismata.kad.reference.appendices
+    - prismata.kad.reference.glossary
+    - prismata.kad.definitions.documentation-discipline
+    - prismata.kad.definitions.vision
+    - prismata.kad.definitions.project-profile
+    - prismata.kad.definitions.concepts
+    - prismata.kad.definitions.principles
+    - prismata.kad.definitions.doctrines
+    - prismata.kad.definitions.foundational-narratives
+    - prismata.kad.architecture.systems
+    - prismata.kad.architecture.subsystems
+    - prismata.kad.architecture.relationships
+    - prismata.kad.architecture.decisions
+    - prismata.kad.planning.requirements
+    - prismata.kad.planning.risks
+    - prismata.kad.planning.roadmap
+    - prismata.kad.implementation.interfaces
+    - prismata.kad.implementation.data-model
+    - prismata.kad.implementation.storage
+    - prismata.kad.implementation.configuration
+    - prismata.kad.implementation.development
+    - prismata.kad.post-implementation.research
+    - prismata.kad.post-implementation.lessons-learned
+    - prismata.kad.post-implementation.retrospectives
+
+validation:
+  agent-review:
+    review-status: completed
+    validation-status: valid
+    review-score: 72
+    viability: strong
+    last-review-date: 2026-11-29
+    next-review-date: 2026-12-03
+    review-report: .github/.agent-reports/kadd/reviews/2026-11-29/kadd-knowledge-analysis_2026-11-29_194100.md
+    readme: .github/.agent-reports/kadd/reviews/2026-11-29/README_2026-11-29.md
+    errors: []
+
+  recurring-pass:
+    cadence: bi-weekly
+    trigger: >
+      Runs during KADD review cycles and whenever the glossary or canonical
+      vocabulary evolves.
+
+  rules:
+    - Reference entries shall keep a durable title, owner, and provenance trail.
+    - Internal references must map to canonical KADs or approved ecosystem sources.
+    - External references shall not be presented as authoritative governance policy unless explicitly stated.
+    - Terminology aliases, duplicates, and undefined ecosystem terms shall be flagged during review.
+    - Missing provenance metadata shall be reported before acceptance.
+
+  outputs:
+    - reference-provenance-report
+    - glossary-alignment-report
+    - alias-and-duplicate-detection
+    - provenance-gap-report
+
+notes:
+  - References may be internal, external, conceptual, historical, or inspirational.
+  - Inclusion within this document does not imply adoption or endorsement.
+  - References may inform future concepts, architecture, planning, research, or governance.
+  - References exist to preserve lineage, provenance, and context.
+  - Internal project artifacts should be preferred where authoritative ecosystem guidance exists.
+  - Reference records should preserve provenance and supporting context without being mistaken for normative policy or implementation requirements.
+  - The KADD review cycle uses a standardized proposal-review-archive template set to maintain consistent status tracking, decision records, and archive flow across governance updates.
+  - 2026-11-23 - Addition of validation section to main CMF fields and populated with agent review report metadata.
+
+content:
+  status: active
+
+  purpose: >
+    Preserve the knowledge lineage, influences, standards,
+    methodologies, and supporting materials that contribute
+    to understanding the Prismata ecosystem and KADD discipline.
+
+  governance:
+    owner: prismata-architecture-team
+    review-frequency: bi-weekly
+    review-principle: references preserve lineage and supporting context without conferring authoritative policy or architecture
+
+  provenance-envelope:
+    fields:
+      - source-type
+      - locator
+      - publication-date
+      - version
+      - accessed-date
+      - canonical-status
+      - related-kads
+      - provenance-confidence
+
+  reference-categories:
+    internal-references:
+      description: >
+        Canonical Prismata ecosystem artifacts.
+
+      references:
+        - reference_id: REF-001
+          udi: prismata.kad.definitions.documentation-discipline
+          title: KADD-1-00
+          type: internal-discipline
+          owner: Prismata Architecture Team
+
+          relevance: >
+            Foundational definition of the Knowledge Architecture
+            Documentation Discipline.
+
+        - reference_id: REF-002
+          udi: prismata.kad.reference.glossary
+          title: Prismata Glossary
+          type: internal-reference
+          owner: Prismata Architecture Team
+
+          relevance: >
+            Canonical terminology authority for the ecosystem.
+
+        - reference_id: REF-003
+          udi: prismata.kad.reference.kadd-agent
+          title: KADD Agent
+          type: internal-governance
+          owner: Prismata Architecture Team
+          location: kadd-agent.md
+
+          relevance: >
+            Defines expected agent behavior, governance,
+            analysis, and proposal-generation policies.
+
+        - reference_id: REF-004
+          udi: prismata.kad.reference.kadd-review-templates
+          title: KADD Review Cycle Templates
+          type: internal-governance-template
+          owner: Prismata Architecture Team
+          location: .github/.agent-reports/kadd/templates/
+
+          relevance: >
+            Standard proposal, review, and archive template files used to manage
+            the recurring KADD review cycle. The template set defines the expected
+            operating format for proposal intake, review findings, decision status,
+            implementation updates, and final archival records.
+
+    methodologies:
+      description: >
+        Practices and approaches that influenced ecosystem design.
+
+      references:
+        - reference_id: REF-101
+          udi: prismata.kad.reference.methodology-c4
+          title: C4 Model
+          type: methodology
+          owner: Simon Brown
+          source-type: methodology
+          locator: https://c4model.com/
+          publication-date: null
+          version: null
+          accessed-date: 2026-11-27
+          canonical-status: influence
+          related-kads:
+            - prismata.kad.architecture.systems
+          provenance-confidence: high
+
+          relevance: >
+            Layered architectural communication approach that
+            influenced architecture-first thinking.
+
+        - reference_id: REF-102
+          udi: prismata.kad.reference.methodology.adr
+          title: Architecture Decision Records
+          type: methodology
+          owner: Community Practice
+
+          relevance: >
+            Influenced Prismata decision governance and
+            architectural decision documentation.
+
+        - reference_id: REF-103
+          udi: prismata.kad.reference.methodology.knowledge-first
+          title: Knowledge-First Development
+          type: conceptual-methodology
+          owner: Prismata
+
+          relevance: >
+            Emerging project philosophy emphasizing durable
+            knowledge before implementation.
+
+    standards:
+      description: >
+        Technical and data standards relevant to operational,
+        architectural, and ecosystem work.
+
+      references:
+        - reference_id: REF-201
+          udi: prismata.kad.reference.standard.yaml
+          title: YAML
+          type: data-standard
+          owner: Industry Standard
+          relevance: >
+            Primary structured document format for KADs.
+
+        - reference_id: REF-202
+          udi: prismata.kad.reference.standard.csv
+          title: CSV
+          type: data-standard
+          owner: Industry Standard
+
+          relevance: >
+            Common data interchange format frequently encountered
+            during operational data migration work.
+
+        - reference_id: REF-203
+          udi: prismata.kad.reference.standard.utf8
+          title: UTF-8
+          type: encoding-standard
+          owner: Industry Standard
+
+          relevance: >
+            Character encoding standard frequently involved in
+            migration and interoperability challenges.
+
+        - reference_id: REF-204
+          udi: prismata.kad.reference.standard.iso8601
+          title: ISO8601
+          type: date-standard
+          owner: International Standard
+
+          relevance: >
+            Standardized date representation heavily utilized in
+            data normalization and interoperability efforts.
+
+    historical-influences:
+      description: >
+        Experiences and initiatives that influenced ecosystem evolution.
+
+      references:
+        - reference_id: REF-301
+          udi: prismata.kad.reference.history.lumen
+          title: Lumen Project
+          type: historical-influence
+          owner: The Principal
+
+          relevance: >
+            One of the earliest initiatives contributing to the
+            development of architecture-first and knowledge-centric thinking.
+
+        - reference_id: REF-302
+          udi: prismata.kad.reference.history.data-migration
+          title: Large-Scale Data Migration Experience
+          type: historical-influence
+          owner: The Principal
+
+          relevance: >
+            Repeated encounters with data quality, encoding,
+            normalization, validation, and governance issues
+            exposed the need for durable abstractions and
+            reusable architecture.
+
+        - reference_id: REF-303
+          udi: prismata.kad.reference.history.python-toolchain
+          title: Rapid Utility Tool Development
+          type: historical-influence
+          owner: The Principal
+
+          relevance: >
+            Creation of numerous one-off utilities highlighted
+            the absence of shared capability models and common
+            architectural foundations.
+
+        - reference_id: REF-304
+          udi: prismata.kad.reference.history.python-typescript-transition
+          title: Python to TypeScript Evolution
+          type: historical-influence
+          owner: The Principal
+
+          relevance: >
+            Demonstrated the risks of implementation-centric
+            thinking and reinforced the need to separate
+            architecture from technology.
+
+    conceptual-influences:
+      description: >
+        Foundational ideas that contributed to Prismata's philosophy.
+
+      references:
+        - reference_id: REF-401
+          udi: prismata.kad.reference.concept.metadata-driven
+          title: Metadata-Driven Systems
+          type: conceptual-influence
+
+          relevance: >
+            Influenced the belief that metadata should be treated
+            as a primary source of behavior and understanding.
+
+        - reference_id: REF-402
+          udi: prismata.kad.reference.concept.knowledge-preservation
+          title: Knowledge Preservation
+          type: conceptual-influence
+
+          relevance: >
+            Influenced the creation of durable knowledge artifacts
+            independent of implementation.
+
+        - reference_id: REF-403
+          udi: prismata.kad.reference.concept.capability-thinking
+          title: Capability-Oriented Thinking
+          type: conceptual-influence
+
+          relevance: >
+            Encouraged abstraction away from implementations
+            toward reusable conceptual capabilities.
+
+        - reference_id: REF-404
+          udi: prismata.kad.reference.concept.governance
+          title: Governance-As-Architecture
+          type: conceptual-influence
+
+          relevance: >
+            Influenced the treatment of governance as a first-class
+            ecosystem concern rather than a secondary process.
+
+    future-consumers:
+      description: >
+        Anticipated consumers of shared ecosystem knowledge.
+
+      references:
+        - reference_id: REF-501
+          udi: prismata.kad.reference.future.doclibrarian
+          title: DocLibrarian
+          type: future-consumer
+
+          relevance: >
+            Documentation and knowledge management consumer of
+            KADD-derived artifacts.
+
+        - reference_id: REF-502
+          udi: prismata.kad.reference.future.orgarchitect
+          title: OrgArchitect
+          type: future-consumer
+
+          relevance: >
+            Organizational and architectural analysis consumer
+            of ecosystem knowledge.
+
+        - reference_id: REF-503
+          udi: prismata.kad.reference.future.prismsense
+          title: PrismSense
+          type: future-consumer
+
+          relevance: >
+            Diagnostics, validation, governance, and
+            ecosystem health analysis consumer.
+
+  reference-principles:
+    - References establish provenance.
+    - References preserve lineage.
+    - References support understanding.
+    - References do not create authority by themselves.
+    - References may influence future concepts and decisions.
+    - Historical experiences are valid reference sources.
+    - Operational experiences may be as valuable as formal standards.
+
+  closing-summary: >
+    This catalog provides a durable record of influences,
+    standards, methodologies, experiences, and supporting
+    materials that contributed to the evolution of Prismata.
+
+    The purpose of this document is not to define architecture
+    or requirements, but to preserve the lineage of ideas,
+    experiences, and references that contributed to the
+    development of the ecosystem and KADD discipline.

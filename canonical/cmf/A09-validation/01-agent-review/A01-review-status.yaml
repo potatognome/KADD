@@ -1,0 +1,6 @@
+﻿field: review-status
+type: string
+description: >-
+  Current agent review status.
+nullable: true
+

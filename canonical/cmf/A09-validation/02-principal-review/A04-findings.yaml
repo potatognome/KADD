@@ -1,0 +1,15 @@
+﻿field: findings
+type: object
+description: >-
+  Principal review findings collection.
+properties:
+  overall-rating:
+    type: string
+    nullable: true
+  scorecard:
+    type: array
+  udi-ref-set:
+    type: array
+  file-paths:
+    type: array
+

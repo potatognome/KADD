@@ -1,0 +1,5 @@
+﻿field: last-modified-by
+type: string
+description: >-
+  Identity responsible for the latest modification.
+

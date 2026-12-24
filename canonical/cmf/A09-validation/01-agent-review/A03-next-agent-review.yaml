@@ -1,0 +1,6 @@
+﻿field: next-agent-review
+type: string
+description: >-
+  Next scheduled agent review date.
+nullable: true
+

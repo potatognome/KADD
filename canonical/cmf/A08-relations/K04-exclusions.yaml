@@ -1,0 +1,5 @@
+field: exclusions
+type: array
+description: >-
+  Exclusions information for the artifact.
+nullable: true

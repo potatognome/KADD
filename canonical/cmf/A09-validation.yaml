@@ -1,0 +1,5 @@
+field: validation
+type: object
+description: >-
+  Validation information for the artifact.
+nullable: false

@@ -1,0 +1,5 @@
+field: imports
+type: array
+description: >-
+  Imports information for the artifact.
+nullable: true

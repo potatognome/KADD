@@ -1,0 +1,5 @@
+﻿field: path
+type: string
+description: >-
+  Declared path used for location conformance diagnostics.
+

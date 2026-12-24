@@ -1,0 +1,5 @@
+﻿field: created-by
+type: string
+description: >-
+  Identity of the original artifact creator.
+

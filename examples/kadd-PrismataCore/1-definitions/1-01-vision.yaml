@@ -1,0 +1,82 @@
+id: KAD-<namespace>-1-01-VISION
+udi: <namespace>.kad.definitions.vision
+kind: knowledge architecture document
+version: 1.0.9
+tenant: null
+
+source:
+  author: 
+  created: 
+  last-updated: 
+  path: examples/kadd/1-definitions/1-01-vision.yaml
+
+metadata:
+  name: <namespace> Vision
+  description: Foundational vision, purpose, and desired outcomes for the <namespace> project.
+  tags:
+    - vision
+
+relations:
+  domain:
+    - Knowledge Architecture
+  scope:
+    - Project Vision
+    - Strategic Purpose
+  exclusions:
+    - Project Ownership
+    - Concept Definitions
+    - System Architecture
+    - Implementation Details
+    - Planning Artifacts
+    - Technology Selections
+  priority: critical
+  conflict-resolution: Vision, identity, structure, and knowledge preservation take precedence over implementation convenience.
+  imports:
+    - kadd.kad.definitions.documentation-discipline
+    - <namespace>.kad.reference.glossary
+    - <namespace>.kad.reference.references
+    - <namespace>.kad.reference.appendices
+
+validation:
+  agent-review:
+    review-status: 
+    validation-status: 
+    review-score: 
+    last-review-date:
+    next-review-date:
+    review-report:
+    errors: []
+
+notes:
+  - 
+
+content:
+  status: draft
+    
+  governance:
+    owner: 
+    review-frequency: 
+    review-principle: 
+
+  purpose: >
+    
+  why-this-project-exists:
+    
+  vision-statement: >
+    
+  mission: >
+    
+  strategic-goals:
+    
+  guiding-principles:
+    
+  long-term-outcomes:
+    
+  success-criteria:
+    
+  non-goals:
+    
+  ultimate-beneficiary: >
+    
+  desired-end-state: >
+    

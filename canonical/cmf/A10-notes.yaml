@@ -1,0 +1,5 @@
+field: notes
+type: object
+description: >-
+  Notes for the artifact.  Includes datestamped entries over the artifact's lifecycle.
+nullable: false

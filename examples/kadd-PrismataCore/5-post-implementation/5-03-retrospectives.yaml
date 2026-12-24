@@ -1,0 +1,242 @@
+id: KAD-PRISMATA-5-03-RETROSPECTIVES
+udi: prismata.kad.post-implementation.retrospectives
+kind: knowledge architecture document
+version: 1.0.5
+tenant: null
+
+source:
+  author: Principal
+  created: 2026-11-14
+  last-updated: 2026-11-27
+  path: canonical/kadd/5-post-implementation/5-03-retrospectives.yaml
+
+metadata:
+  name: Retrospectives
+  
+  description: >
+    Defines the structure, purpose, governance,
+    capture, analysis, and preservation of
+    retrospective reviews across the Prismata
+    ecosystem.
+
+  tags:
+    - prismata
+    - retrospectives
+    - review
+    - improvement
+    - governance
+    - lessons-learned
+    - post-implementation
+
+relations:
+  domain:
+    - Retrospectives
+    - Continuous Improvement
+    - Governance
+    - Knowledge Preservation
+
+  scope:
+    - Retrospective Records
+    - Review Processes
+    - Improvement Opportunities
+    - Success Analysis
+    - Failure Analysis
+
+  exclusions:
+    - Requirements
+    - Research
+    - Architectural Decisions
+    - Operational Procedures
+    - Roadmap Planning
+
+  priority: high
+
+  conflict-resolution: >
+    Retrospectives capture reflection,
+    analysis, observations, successes,
+    challenges, and improvement opportunities.
+    Retrospectives do not directly modify
+    architecture, law, policy, or governance
+    without review and approval.
+
+  imports:
+    - prismata.kad.reference.glossary
+    - prismata.kad.reference.references
+    - prismata.kad.reference.appendices
+    - prismata.kad.definitions.documentation-discipline
+    - prismata.kad.definitions.vision
+    - prismata.kad.definitions.project-profile
+    - prismata.kad.definitions.concepts
+    - prismata.kad.definitions.principles
+    - prismata.kad.definitions.doctrines
+    - prismata.kad.definitions.foundational-narratives
+    - prismata.kad.architecture.systems
+    - prismata.kad.architecture.subsystems
+    - prismata.kad.architecture.relationships
+    - prismata.kad.architecture.decisions
+    - prismata.kad.planning.requirements
+    - prismata.kad.planning.risks
+    - prismata.kad.planning.roadmap
+    - prismata.kad.implementation.interfaces
+    - prismata.kad.implementation.data-model
+    - prismata.kad.implementation.storage
+    - prismata.kad.implementation.configuration
+    - prismata.kad.implementation.development
+    - prismata.kad.post-implementation.research
+    - prismata.kad.post-implementation.lessons-learned
+
+validation:
+  agent-review:
+    review-status: completed
+    validation-status: valid
+    review-score: 77
+    last-review-date: 2026-11-29
+    next-review-date: 2027-02-19
+    review-report: .github/.agent-reports/kadd/reviews/2026-11-29/kadd-knowledge-analysis_2026-11-29_194100.md
+    readme: .github/.agent-reports/kadd/reviews/2026-11-29/README_2026-11-29.md
+    errors: []
+
+notes:
+  - Retrospectives should focus on learning rather than blame.
+  - Successes should be documented as rigorously as failures.
+  - Improvement opportunities should be actionable when possible.
+  - Retrospectives should contribute to organizational memory.
+  - Retrospectives are intended to improve future outcomes rather than judge past decisions.
+  - Retrospective records are part of the KADD proposal-review-archive workflow and must retain traceability from proposal to implementation to archival status.
+  - 2026-11-23 - Addition of validation section to main CMF fields and populated with agent review report metadata.
+
+content:
+  status: active
+
+  purpose: >
+    Capture structured reflection on completed
+    initiatives, phases, projects, releases,
+    research activities, governance events,
+    and ecosystem outcomes.
+
+  governance:
+    owner: prismata-architecture-team
+    review-frequency: quarterly
+    review-principle: retrospectives improve future decisions without overriding approved architecture or policy
+    archive-policy: preserve-by-status
+    action-tracking: required
+    proposal-review-lifecycle:
+      - proposed
+      - in-review
+      - changes-requested
+      - approved
+      - implemented
+      - archived
+    proposal-workflow:
+      proposal-directory: .github/.agent-reports/kadd/proposals
+      review-directory: .github/.agent-reports/kadd/reviews
+      archive-directory: .github/.agent-reports/kadd/archive
+      historical-directory: .github/.agent-reports/kadd/historical
+      decision-principle: >
+        Retrospective actions and governance changes shall be managed through the
+        same proposal-review-archive process used for KADD records.
+
+  retrospective-principles:
+
+    - Preserve context.
+    - Preserve outcomes.
+    - Preserve rationale.
+    - Focus on improvement.
+    - Document successes.
+    - Document failures.
+    - Preserve organizational learning.
+
+  retrospective-record-model:
+    required-elements:
+      - id
+      - udi
+      - title
+      - scope
+      - review-period
+      - successes
+      - challenges
+      - observations
+      - recommendations
+      - action-items
+      - follow-up-owner
+    optional-elements:
+      - metrics
+      - references
+      - related-research
+      - related-lessons-learned
+
+  retrospective-categories:
+
+    project:
+      description: >
+        Reviews focused on projects,
+        deliverables, milestones,
+        and objectives.
+
+    architectural:
+      description: >
+        Reviews focused on architectural
+        outcomes, decisions, assumptions,
+        and consequences.
+
+    governance:
+      description: >
+        Reviews focused on processes,
+        policies, standards, and
+        organizational effectiveness.
+
+    operational:
+      description: >
+        Reviews focused on execution,
+        maintenance, support,
+        and operational performance.
+
+  retrospective-lifecycle:
+
+    - scheduled
+    - active
+    - completed
+    - adopted
+    - archived
+
+  recommended-analysis-topics:
+
+    - what-worked-well
+    - what-did-not-work-well
+    - unexpected-outcomes
+    - assumption-validity
+    - process-efficiency
+    - governance-effectiveness
+    - future-opportunities
+
+  governance-rules:
+
+    - Retrospective findings should remain discoverable.
+    - Retrospectives should preserve context.
+    - Retrospectives should not assign blame.
+    - Retrospectives should encourage future improvement.
+    - Recommendations should be actionable when possible.
+    - Significant findings should be considered for lessons learned records.
+
+  relationships:
+
+    inputs:
+      - research
+      - projects
+      - initiatives
+      - releases
+      - governance-events
+
+    outputs:
+      - recommendations
+      - lessons-learned
+      - future-research
+      - improvement-proposals
+
+  closing-statement: >
+    Retrospectives transform experience into
+    organizational knowledge. Their purpose is
+    to help future participants benefit from
+    previous successes, failures, observations,
+    and refinements while preserving a durable
+    historical record of ecosystem evolution.

@@ -1,0 +1,13 @@
+field: priority
+type: string
+description: >-
+  Priority information for the artifact.
+nullable: true
+valid_values:
+  - null
+  - low
+  - medium
+  - high
+  - critical
+  - urgent
+  - impending

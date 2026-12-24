@@ -1,0 +1,5 @@
+field: id
+type: string
+description: >-
+  Slug identifier for the artifact.
+nullable: false

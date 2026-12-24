@@ -1,0 +1,135 @@
+id: KAD-<namespace>-1-02-PROJECT-PROFILE
+udi: <namespace>.kad.definitions.project-profile
+kind: knowledge architecture document
+version: 1.0.8
+tenant: null
+
+source:
+  author: 
+  created: 
+  last-updated: 
+  path: examples/kadd/1-definitions/1-02-project-profile.yaml
+
+metadata:
+  name: <namespace> Project Profile
+  description: Formal project profile, responsibilities, boundaries, classifications, and ecosystem roles for <namespace>.
+  tags:
+    - project-profile
+    - metadata
+    
+relations:
+  domain:
+    - Knowledge Architecture
+    - Metadata Management
+  scope:
+    - Project Identity
+    - 
+  exclusions:
+    - Vision
+    - Concepts
+    - Architecture
+    - Planning
+    - Implementation
+    - Research
+  priority: critical
+  conflict-resolution: Project responsibilities and boundaries take precedence over feature expansion and implementation convenience.
+  imports:
+    - kadd.kad.definitions.documentation-discipline
+    - <namespace>.kad.definitions.vision
+    - <namespace>.kad.reference.glossary
+    - <namespace>.kad.reference.references
+    - <namespace>.kad.reference.appendices
+
+validation:
+  agent-review:
+    review-status: 
+    validation-status: 
+    review-score: 
+    last-review-date: 
+    next-review-date: 
+    review-report: 
+    errors: []
+
+notes:
+  - 
+
+content:
+  status: draft
+
+  purpose: >
+    
+
+  governance:
+    owner:
+    review-frequency: 
+    review-principle: 
+
+  executive-summary: >
+
+  classification:
+    project-type: 
+    project-form: 
+
+  primary-responsibilities:
+    - 
+
+  explicit-boundaries:
+    responsible-for:
+      - 
+    not-responsible-for:
+      - 
+
+  ecosystem-pillars:
+    - 
+
+  authoritative-foundations:
+    - 
+
+  foundational-definitions:
+    schema:
+      purpose: Defines structure.
+    law:
+      purpose: Defines permitted behavior.
+    cmf:
+      purpose: Canonical artifact envelope.
+    pso:
+      purpose: Runtime object envelope.
+
+  artifact-classes:
+    - 
+
+  required-foundation-services:
+    vaultguard:
+      classification: Required Foundation Service
+      purpose: >
+        Provides ecosystem security, RBAC, secrets management,
+        artifact protection, archive protection, and trusted
+        access control for Prismata deployments.
+    core-primitives:
+      classification: Required Foundation Service
+      purpose: >
+        Provides the standard operating modules, filesystem
+        abstractions, path helpers, operating system services,
+        utility functions, and manifested capability providers
+        required by higher-level ecosystem components.
+
+  ecosystem-tools:
+    universe:
+      classification: Official Ecosystem Tool
+      role: Reference Authoring Environment
+      purpose: >
+        Provides metadata-driven navigation, editing,
+        generation, visualization, configuration management,
+        archive discovery, schema management, manifest
+        management, UDI management, and structured object
+        creation capabilities for Prismata ecosystems.
+
+  ecosystem-consumers:
+    - 
+
+
+  design-constraints:
+    - 
+
+  desired-state: >
+    

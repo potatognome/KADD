@@ -1,0 +1,5 @@
+field: content
+type: object
+description: >-
+  Content for the artifact.
+nullable: false
