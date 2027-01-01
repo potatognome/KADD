@@ -1,13 +1,17 @@
 # KADD Field Definition Policy
 
+```yaml
 udi: kadd.meta.policies.kadd-field-definition
-version: 1.1.0
+version: 1.1.1
 source:
   author: Principal
   created: 2026-12-21
-  last-updated: 2026-12-21
+  last-updated: 2026-12-31
   path: canonical/policies/kadd-field-definition-policy.md
 status: active
+```
+
+---
 
 ## 1. Purpose
 
